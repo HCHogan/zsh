@@ -1,0 +1,10 @@
+# Enable local HTTP/HTTPS/ALL proxy for the current shell session.
+local proxy_address="${1:-http://127.0.0.1:7890}"
+export http_proxy="${proxy_address}"
+export https_proxy="${proxy_address}"
+export all_proxy="${proxy_address}"
+export HTTP_PROXY="${proxy_address}"
+export HTTPS_PROXY="${proxy_address}"
+export ALL_PROXY="${proxy_address}"
+print -r -- "Proxy enabled (http/https/all -> ${proxy_address})"
+env | command grep -i "_proxy"

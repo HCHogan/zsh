@@ -1,0 +1,13 @@
+# Auto-generated from nix/plugins.nix by `just lock` (nix run .#gen-lock).
+# Do not edit manually; used by lib/plugins.zsh on non-Nix machines.
+# Format: <name><TAB><git_url><TAB><rev><TAB><submodules:0|1>
+fzf-git-sh	https://github.com/junegunn/fzf-git.sh.git	57ef995e245923ae05721e876c42100a1896ad6c	0
+zsh-abbr	https://github.com/olets/zsh-abbr.git	v6.5.2	1
+zsh-autopair	https://github.com/hlissner/zsh-autopair.git	449a7c3d095bc8f3d78cf37b9549f8bb4c383f3d	0
+zsh-autosuggestions	https://github.com/zsh-users/zsh-autosuggestions.git	v0.7.1	0
+zsh-completions	https://github.com/zsh-users/zsh-completions.git	0.36.0	0
+zsh-defer	https://github.com/romkatv/zsh-defer.git	57a6650ff262f577278275ddf11139673e01e471	0
+zsh-fast-syntax-highlighting	https://github.com/zdharma-continuum/fast-syntax-highlighting.git	v1.56	0
+zsh-fzf-tab	https://github.com/Aloxaf/fzf-tab.git	v1.3.0	0
+zsh-history-substring-search	https://github.com/zsh-users/zsh-history-substring-search.git	v1.1.0	0
+zsh-vi-mode	https://github.com/jeffreytse/zsh-vi-mode.git	v0.13.0	0

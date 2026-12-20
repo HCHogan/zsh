@@ -1,0 +1,9 @@
+# Auto-list directory contents on chpwd.
+[[ -o interactive ]] || return 0
+if (( $+commands[eza] )); then
+  eza --color=auto --icons=auto
+elif [[ "$OSTYPE" == darwin* ]]; then
+  ls -G
+else
+  ls --color=auto
+fi

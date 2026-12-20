@@ -1,0 +1,7 @@
+# Filter out the bogus standalone "_=" completion suggestion in zsh-autosuggestions.
+emulate -L zsh
+setopt EXTENDED_GLOB
+_zsh_autosuggest_strategy_completion "$@"
+if [[ $suggestion == [[:space:]]#_= ]]; then
+  unset suggestion
+fi

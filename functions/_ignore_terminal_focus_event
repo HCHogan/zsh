@@ -1,0 +1,3 @@
+# Consume terminal focus-in / focus-out reports (\e[I / \e[O) so vi mode
+# does not interpret the trailing 'O' as open-line-above.
+return 0

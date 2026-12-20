@@ -1,0 +1,37 @@
+# Toggle sudo (or sudo -e for $EDITOR) on the current or previous command line.
+[[ -z $BUFFER ]] && LBUFFER="$(fc -ln -1)"
+local WHITESPACE=""
+if [[ ${LBUFFER:0:1} = " " ]]; then
+  WHITESPACE=" "
+  LBUFFER="${LBUFFER:1}"
+fi
+{
+  local EDITOR=${SUDO_EDITOR:-${VISUAL:-$EDITOR}}
+  if [[ -z "$EDITOR" ]]; then
+    case "$BUFFER" in
+      sudo\ -e\ *) _sudo_replace_buffer "sudo -e" "" ;;
+      sudo\ *) _sudo_replace_buffer "sudo" "" ;;
+      *) LBUFFER="sudo $LBUFFER" ;;
+    esac
+    return
+  fi
+  local cmd="${${(Az)BUFFER}[1]}"
+  local realcmd="${${(Az)aliases[$cmd]}[1]:-$cmd}"
+  local editorcmd="${${(Az)EDITOR}[1]}"
+  if [[ "$realcmd" = (\$EDITOR|$editorcmd|${editorcmd:c}) \
+    || "${realcmd:c}" = ($editorcmd|${editorcmd:c}) ]] \
+    || builtin which -a "$realcmd" | command grep -Fx -q "$editorcmd"; then
+    _sudo_replace_buffer "$cmd" "sudo -e"
+    return
+  fi
+  case "$BUFFER" in
+    $editorcmd\ *) _sudo_replace_buffer "$editorcmd" "sudo -e" ;;
+    \$EDITOR\ *) _sudo_replace_buffer '$EDITOR' "sudo -e" ;;
+    sudo\ -e\ *) _sudo_replace_buffer "sudo -e" "$EDITOR" ;;
+    sudo\ *) _sudo_replace_buffer "sudo" "" ;;
+    *) LBUFFER="sudo $LBUFFER" ;;
+  esac
+} always {
+  LBUFFER="${WHITESPACE}${LBUFFER}"
+  zle redisplay
+}

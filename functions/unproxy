@@ -1,0 +1,4 @@
+# Disable proxy environment variables for the current shell session.
+unset http_proxy https_proxy all_proxy
+unset HTTP_PROXY HTTPS_PROXY ALL_PROXY
+print -r -- "Proxy disabled"

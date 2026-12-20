@@ -1,0 +1,8 @@
+# Helper for _sudo_command_line.
+local old=$1 new=$2 space=${2:+ }
+if [[ $CURSOR -le ${#old} ]]; then
+  BUFFER="${new}${space}${BUFFER#$old }"
+  CURSOR=${#new}
+else
+  LBUFFER="${new}${space}${LBUFFER#$old }"
+fi

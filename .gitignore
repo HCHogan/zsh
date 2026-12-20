@@ -1,5 +1,8 @@
-# Zsh cache/session/history files
-.zcompdump
-.zcompdump.*
+result
+result-*
+.zcompdump*
 .zsh_history
 .zsh_sessions/
+local.zsh
+zprofile.local
+.DS_Store
