@@ -64,6 +64,13 @@ _zsh_init_tools() {
     (( $+functions[enable-fzf-tab] )) && enable-fzf-tab
     if [[ -r "$ZSH_PLUGIN_DIR/fzf-git-sh/fzf-git.sh" ]]; then
       source "$ZSH_PLUGIN_DIR/fzf-git-sh/fzf-git.sh"
+      # zsh-vi-mode sets KEYTIMEOUT=1 (10ms), so leaving single-key '^G' bound to
+      # list-expand / send-break aborts ^G<key> sequences before a human can press
+      # the second key. Unbinding single '^G' makes it a pure prefix key.
+      local _km
+      for _km in viins vicmd emacs; do
+        bindkey -M "$_km" -r '^G' 2>/dev/null || true
+      done
     fi
   fi
 
